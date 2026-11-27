@@ -17,7 +17,6 @@ def add_logging(label):
 
 @add_logging("AI")
 def calculate_score(a:int | float ,b:int | float):
-    """This function calculates the sum of numbers"""
     return a + b
 
 

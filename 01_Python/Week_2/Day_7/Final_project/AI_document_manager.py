@@ -66,7 +66,7 @@ class DocumentManager:
             for document in self.documents:
                 print(document)
         else:
-            print("There is no any document in the list")
+            raise DocumentNotFoundError
 
     @logaction
     def search_document(self, title: str) -> Document:

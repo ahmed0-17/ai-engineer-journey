@@ -5,7 +5,7 @@ print(process_id("34"))
 
 
 
-def format_price(price:int | float):
+def format_price(price:int | float) ->str:
     return f"Price : ${price}."
 
 

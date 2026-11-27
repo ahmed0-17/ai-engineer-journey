@@ -4,17 +4,6 @@ from fastapi.middleware.cors import CORSMiddleware
 
 app=FastAPI(title="test api",description="used for undersanding CORS concept")
 
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=["http://localhost:5173"],
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
-     max_age=10,
-)
-
-
-
 # Security Headers Middleware
 @app.middleware("http")
 async def security_headers(request: Request, call_next):
@@ -33,7 +22,15 @@ async def security_headers(request: Request, call_next):
     return response
 
 
-
+#CORS  Headers Middleware
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:5173"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+     max_age=10,
+)
 
 @app.get("/tasks/")
 def products()->dict:

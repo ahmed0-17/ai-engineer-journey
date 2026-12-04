@@ -1,17 +1,17 @@
 import sys
 from pathlib import Path
 from unittest.mock import patch, Mock
-import pytest
-from groq import APIError, APITimeoutError
 import httpx
 
+import pytest
+from groq import APIError, APITimeoutError
 
 DAY_4_PATH = Path(__file__).resolve().parent.parent
-
 sys.path.insert(0, str(DAY_4_PATH))
 
-from Week_9.day_4_integration.config import OUTPUT_TOKEN_LIMIT, LLM_MODEL
-from Week_9.day_4_integration.llm_client import generate_response
+from config import OUTPUT_TOKEN_LIMIT, LLM_MODEL
+from llm_client import generate_response
+
 
 def test_generate_response():
 
@@ -42,7 +42,8 @@ def test_generate_response():
         messages=[
             {"role": "user", "content": "Hello"}
         ],
-        max_completion_tokens=OUTPUT_TOKEN_LIMIT
+        max_completion_tokens=OUTPUT_TOKEN_LIMIT,
+        temperature=1.0
     )
 
 
@@ -98,3 +99,36 @@ def test_generate_response_timeout():
             generate_response(
                 messages=[{"role": "user", "content": "Hello"}]
             )
+
+
+
+def test_invalid_temperature():
+    with pytest.raises(ValueError, match="Temperature must be between"):
+        generate_response(
+            messages=[{"role": "user", "content": "Hello"}],
+            temperature=2.5
+        )
+
+        
+        
+def test_temperature_passed_to_api():
+    with patch("llm_client.client.chat.completions.create") as mock_create:
+
+        mock_response = Mock()
+
+        mock_response.choices = [
+            Mock(
+                message=Mock(
+                    content="Test response"
+                )
+            )
+        ]
+
+        mock_create.return_value = mock_response
+
+        generate_response(
+            messages=[{"role": "user", "content": "Hello"}],
+            temperature=0.5
+        )
+
+        assert mock_create.call_args.kwargs["temperature"] == 0.5        

@@ -4,7 +4,7 @@ from pathlib import Path
 import sys
 DAY_3_PATH = (
     Path(__file__).resolve().parent.parent.parent
-    / "day_3_prompt_processing"
+    / "day_1,2,3_prompt_processing"
 )
 
 sys.path.insert(0, str(DAY_3_PATH))

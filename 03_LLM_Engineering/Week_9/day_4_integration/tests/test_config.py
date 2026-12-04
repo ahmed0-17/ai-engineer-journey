@@ -7,7 +7,7 @@ from pathlib import Path
 DAY_4_PATH = Path(__file__).resolve().parent.parent
 
 sys.path.insert(0, str(DAY_4_PATH))
-import Week_9.day_4_integration.config as config
+import config
 
 
 def set_valid_environment(monkeypatch):

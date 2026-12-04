@@ -147,7 +147,7 @@ Throughout this journey, I follow these principles:
 - Avoid blindly copying tutorials or implementation patterns.
 - Prioritize clean code, maintainability, testing, and architecture.
 - Reserve time for debugging, refactoring, and documentation.
-- Push meaningful milestones to GitHub every week.
+- Push meaningful milestones to GitHub.
 - Learn foundational architecture before moving to advanced AI frameworks.
 - Build production-oriented projects rather than isolated demonstrations.
 

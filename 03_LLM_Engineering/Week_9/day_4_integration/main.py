@@ -5,7 +5,10 @@ from pydantic import ValidationError
 from groq import APIError, APITimeoutError
 
 DAY_3_PATH = Path(__file__).resolve().parent.parent / "day_1,2,3_prompt_processing"
+MAIN_PATH = Path(__file__).resolve().parent.parent.parent / "Week_10" / "Day_1"
+
 sys.path.insert(0, str(DAY_3_PATH))
+sys.path.insert(1, str(MAIN_PATH))
 
 from config import OUTPUT_TOKEN_LIMIT, CONTEXT_TOKEN_LIMIT
 from llm_client import generate_response

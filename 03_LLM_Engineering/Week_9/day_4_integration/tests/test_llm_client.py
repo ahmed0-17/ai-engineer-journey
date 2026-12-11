@@ -7,7 +7,10 @@ import pytest
 from groq import APIError, APITimeoutError
 
 DAY_4_PATH = Path(__file__).resolve().parent.parent
+MAIN_PATH = Path(__file__).resolve().parent.parent.parent / "Week_10" / "Day_1"
+
 sys.path.insert(0, str(DAY_4_PATH))
+sys.path.insert(0, str(MAIN_PATH))
 
 from config import OUTPUT_TOKEN_LIMIT, LLM_MODEL
 from llm_client import generate_response

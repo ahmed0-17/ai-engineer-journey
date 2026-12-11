@@ -17,8 +17,18 @@ async def async_llm_response(messages: list[dict]) -> str:
             model=LLM_MODEL,
             messages=messages,
         )
-
+        
+        content = response.choices[0].message.content
+        
+        if not content:
+         raise ValueError("LLM returned an empty response")
+ 
         return response.choices[0].message.content
+    
+    except ValueError:
+        print("LLM return an empty response")
+        raise
+        
 
     except APIConnectionError:
         print("Provider connection failed")
@@ -46,3 +56,4 @@ async def main():
 
 if __name__ == "__main__":
     asyncio.run(main())
+            
